@@ -14,9 +14,11 @@ set -o pipefail
 
 export PATH=# [[ includeTemplate "path" . | trim | quote ]]
 
+tool=# [[ lookPath "blueutil" ]]
+
 power="on"
-if [ "$(blueutil --power)" == "1" ]; then
+if [ "$("$tool" --power)" == "1" ]; then
   power="off"
 fi
 
-blueutil --power "$power"
+"$tool" --power "$power"
