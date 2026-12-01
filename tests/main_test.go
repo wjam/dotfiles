@@ -8,9 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/gruntwork-io/terratest/modules/logger"
-	"github.com/gruntwork-io/terratest/modules/shell"
-	terraTesting "github.com/gruntwork-io/terratest/modules/testing"
+	"github.com/gruntwork-io/terratest/modules/core/v2/logger"
+	"github.com/gruntwork-io/terratest/modules/core/v2/shell"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -185,7 +184,7 @@ func runCommand(t *testing.T, cmd string, args ...string) string {
 		Command: findTool(t, cmd),
 		Args:    args,
 		Env:     map[string]string{"PATH": path(t), "DISABLE_AUTO_UPDATE": "true", "ZSH_DISABLE_COMPFIX": "true"},
-		Logger:  logger.New(testLogger{}),
+		Logger:  logger.New(logger.TestingT),
 	})
 	return output
 }
@@ -220,19 +219,6 @@ func runCommandInShell(t *testing.T, cmd string) string {
 		Command: "zsh",
 		Args:    []string{"--allexport", "--interactive", "-c", cmd},
 		Env:     map[string]string{"DISABLE_AUTO_UPDATE": "true", "ZSH_DISABLE_COMPFIX": "true"},
-		Logger:  logger.New(testLogger{}),
+		Logger:  logger.New(logger.TestingT),
 	})
-}
-
-var _ logger.TestLogger = testLogger{}
-
-type testLogger struct{}
-
-func (_ testLogger) Logf(t terraTesting.TestingT, format string, args ...interface{}) {
-	if t, ok := t.(*testing.T); ok {
-		t.Helper()
-		t.Logf(format, args...)
-	} else {
-		fmt.Printf(format, args...)
-	}
 }
