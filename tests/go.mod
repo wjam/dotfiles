@@ -1,6 +1,6 @@
 module github.com/wjam/dotfiles/tests
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/gruntwork-io/terratest/modules/core/v2 v2.0.0
